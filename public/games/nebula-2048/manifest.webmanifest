@@ -1,10 +1,26 @@
 {
+  "id": "./",
   "name": "Nebula 2048: Hyperdrive",
   "short_name": "Nebula 2048",
   "description": "GPU-shader-backed arcade 2048 with 3D PBR relics, built with AeroMancer.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#050711",
-  "theme_color": "#050711"
+  "theme_color": "#050711",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

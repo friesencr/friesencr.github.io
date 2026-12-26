@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
-    "sync:nebula": "rm -rf public/games/nebula-2048 && mkdir -p public/games/nebula-2048 && cp -R ../fun-app/dist-web/. public/games/nebula-2048/ && chmod 644 public/games/nebula-2048/*.pak"
+    "sync:nebula": "node scripts/sync-nebula.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.11",
