@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR } from '../consts';
+---
+
+<BaseLayout title="About" description={`About ${AUTHOR.name}.`}>
+  <section class="section">
+    <p class="cmd">cat ~/about.md</p>
+    <h1>About</h1>
+    <div class="prose">
+      <p>
+        Hi, I'm Chris Friesen. This is my corner of the web for writing, technical notes,
+        and engineering projects.
+      </p>
+      <p>
+        Most of my personal engineering energy goes into <a href="/aeromancer">AeroMancer</a>,
+        a C++20 / pure-C99 UI engine and cross-platform application runtime designed with
+        game-engine memory discipline, a strict bytecode mutation boundary, and an optional
+        TypeScript/TSX runtime on top.
+      </p>
+      <p>
+        This site itself is built with <a href="https://astro.build" target="_blank" rel="noreferrer">Astro</a>,
+        ships near-zero JavaScript, and deploys automatically to GitHub Pages.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="cmd">cat ~/links.txt</p>
+    <div class="terminal-box">
+      <dl>
+        <dt>project</dt>
+        <dd><a href="/aeromancer">AeroMancer</a> (<a href="https://github.com/friesencr/aeromancer" target="_blank" rel="noreferrer">github.com/friesencr/aeromancer</a>)</dd>
+        <dt>github</dt>
+        <dd><a href={AUTHOR.github} rel="me noreferrer" target="_blank">github.com/{AUTHOR.handle}</a></dd>
+        <dt>email</dt>
+        <dd><a href={`mailto:${AUTHOR.email}`}>{AUTHOR.email}</a></dd>
+        <dt>rss</dt>
+        <dd><a href="/rss.xml">chrisfriesen.com/rss.xml</a></dd>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>

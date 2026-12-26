@@ -1,0 +1,129 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, SITE_DESCRIPTION } from '../consts';
+import { formatDate } from '../utils/date';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5);
+---
+
+<BaseLayout description={SITE_DESCRIPTION}>
+  <section class="section">
+    <p class="cmd">whoami</p>
+    <h1>{AUTHOR.name}<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="lead">
+      Software engineer building <a href="/aeromancer">AeroMancer</a>—a C++20 / C99 UI engine
+      and cross-platform application runtime. Notes, writing, and experiments live here.
+    </p>
+    <div class="terminal-box">
+      <dl>
+        <dt>site</dt>
+        <dd>chrisfriesen.com</dd>
+        <dt>flagship</dt>
+        <dd><a href="/aeromancer">AeroMancer</a> (<a href="https://github.com/friesencr/aeromancer" target="_blank" rel="noreferrer">source</a>)</dd>
+        <dt>playable</dt>
+        <dd><a href="/games">Nebula 2048: Hyperdrive</a> (<a href="/games/nebula-2048/index.html">play fullscreen</a>)</dd>
+        <dt>github</dt>
+        <dd><a href={AUTHOR.github} rel="me noreferrer" target="_blank">github.com/{AUTHOR.handle}</a></dd>
+        <dt>feed</dt>
+        <dd><a href="/rss.xml">/rss.xml</a></dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="cmd">cat ./projects/aeromancer.md</p>
+    <div class="project-card">
+      <div class="project-card-header">
+        <h2 class="project-card-title">AeroMancer</h2>
+        <div class="project-card-links">
+          <a href="/aeromancer">overview &rarr;</a>
+          <a href="https://github.com/friesencr/aeromancer" target="_blank" rel="noreferrer">github</a>
+        </div>
+      </div>
+      <p>
+        A C++20 / pure-C99 UI engine and cross-platform application runtime split into two
+        strictly separated products: <strong>AeroMancerUI</strong> (a single-threaded,
+        host-budgeted embeddable UI engine driven by AUI1 bytecode, ~2.6–3.5 MB stripped) and
+        <strong>AeroMancer</strong> (a full app framework adding QuickJS-NG + TypeScript/TSX,
+        SDL3 + Sokol GFX rendering, a 4-ring C99 plugin system, Web ARIA/IME/History bridges,
+        and DevTools).
+      </p>
+      <div class="tags">
+        <span class="tag">#c++20</span>
+        <span class="tag">#c99-abi</span>
+        <span class="tag">#ui-engine</span>
+        <span class="tag">#quickjs</span>
+        <span class="tag">#sokol-gfx</span>
+        <span class="tag">#wasm</span>
+        <span class="tag">#mit</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="cmd">./games/nebula-2048.wasm</p>
+    <div class="project-card">
+      <div class="game-thumb-row">
+        <a href="/games">
+          <img
+            class="game-thumb"
+            src="/images/nebula-2048.png"
+            alt="Nebula 2048: Hyperdrive screenshot"
+            loading="lazy"
+          />
+        </a>
+        <div>
+          <div class="project-card-header">
+            <h2 class="project-card-title">Nebula 2048: Hyperdrive</h2>
+            <div class="project-card-links">
+              <a href="/games">play inline &rarr;</a>
+              <a href="/games/nebula-2048/index.html">fullscreen</a>
+            </div>
+          </div>
+          <p>
+            A GPU-shader-backed arcade 2048 built with AeroMancer TSX and running live in
+            WebAssembly + WebGL 2—featuring 4 reactive GLSL cosmic backdrops, 3D PBR relics,
+            procedural synth audio, and touch/keyboard/gamepad controls.
+          </p>
+          <div class="tags">
+            <span class="tag">#playable-wasm</span>
+            <span class="tag">#webgl2</span>
+            <span class="tag">#aeromancer-tsx</span>
+            <span class="tag">#shaders</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="cmd">ls -lt ./writing</p>
+    {posts.length === 0 ? (
+      <p class="lead">No posts yet.</p>
+    ) : (
+      <ul class="post-list">
+        {posts.map((post) => (
+          <li class="post-item">
+            <div class="post-row">
+              <time class="post-date" datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate)}
+              </time>
+              <div>
+                <a class="post-title" href={`/writing/${post.id}/`}>
+                  {post.data.title}
+                </a>
+                <p class="post-desc">{post.data.description}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
+    <p style="margin-top: 1rem; font-family: var(--font-mono); font-size: 0.9rem;">
+      <a href="/writing">view all posts &rarr;</a>
+    </p>
+  </section>
+</BaseLayout>

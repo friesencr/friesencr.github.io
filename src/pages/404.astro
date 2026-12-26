@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404">
+  <section class="section">
+    <p class="cmd">cd {Astro.url.pathname}</p>
+    <h1>404: No such file or directory</h1>
+    <p class="lead">The page you requested doesn't exist.</p>
+    <p style="font-family: var(--font-mono); font-size: 0.9rem;">
+      <a href="/">&larr; cd ~</a>
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="AeroMancer"
+  description="AeroMancer: a C++20 / pure-C99 UI engine and cross-platform application runtime."
+>
+  <section class="section">
+    <p class="cmd">cat ~/projects/aeromancer/README.md</p>
+    <h1>AeroMancer</h1>
+    <p class="lead">
+      A C++20 / pure-C99 UI engine and cross-platform application runtime organized as two
+      strictly separated products inside one monorepo.
+    </p>
+    <div class="tags" style="margin-bottom: 1.5rem;">
+      <span class="tag">#c++20</span>
+      <span class="tag">#c99-abi</span>
+      <span class="tag">#aui1-bytecode</span>
+      <span class="tag">#quickjs-ng</span>
+      <span class="tag">#typescript-tsx</span>
+      <span class="tag">#sdl3</span>
+      <span class="tag">#sokol-gfx</span>
+      <span class="tag">#wasm</span>
+      <span class="tag">#mit</span>
+    </div>
+    <div class="terminal-box">
+      <dl>
+        <dt>repo</dt>
+        <dd><a href="https://github.com/friesencr/aeromancer" target="_blank" rel="noreferrer">github.com/friesencr/aeromancer</a></dd>
+        <dt>live demo</dt>
+        <dd><a href="/games">Nebula 2048: Hyperdrive (WASM + WebGL 2)</a></dd>
+        <dt>license</dt>
+        <dd>MIT</dd>
+        <dt>targets</dt>
+        <dd>Linux, macOS, Windows, Android, WebAssembly / WebGL 2</dd>
+        <dt>footprint</dt>
+        <dd>~2.6–3.5 MB stripped (<code>AeroMancerUI</code> with <code>-Os</code> + LTO)</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="cmd">tree -L 1 ./products</p>
+    <h2>Two-Product Architecture</h2>
+    <div class="two-col">
+      <div class="spec-card">
+        <h3>1. AeroMancerUI (Ring 1 Embeddable Engine)</h3>
+        <p>
+          Standalone, single-threaded, zero-background-thread UI engine. Ships as
+          <code>find_package(AeroMancerUI)</code> with 59 self-contained pure-C99 headers
+          (<code>-std=c99 -pedantic</code> via <code>&lt;aeromancer/c/embed.h&gt;</code>) and zero
+          SDL3, GPU, QuickJS, HTTP, or OS-shell dependencies.
+        </p>
+      </div>
+      <div class="spec-card">
+        <h3>2. AeroMancer (Full App Runtime)</h3>
+        <p>
+          Cross-platform application framework layered cleanly above <code>AeroMancerUI</code>:
+          QuickJS-NG + TypeScript/TSX (<code>@aero/*</code>), SDL3 + Sokol GFX (OpenGL, GLES3,
+          Vulkan, Metal, WebGL 2), Scene3D PBR, async jobs, networking, audio, C99/WASM plugins,
+          DevTools, and Studio.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <p class="cmd">cat ./examples/embed-ui-c99/README.md</p>
+    <h2>Why Ring 1 Matters</h2>
+    <p>
+      Most UI frameworks are monolithic runtimes. AeroMancer's <strong>Ring 1</strong> product
+      (<code>AeroMancerUI</code>) is built with strict game-engine discipline so you can drop a
+      complete retained UI engine into any C/C++ engine or custom renderer in five clean steps:
+    </p>
+    <ol>
+      <li>
+        <strong>Host-budgeted <code>AeroAllocator</code>:</strong> Every allocation routes through
+        your allocator across 4 coarse budgets (<code>UI</code>, <code>GRAPHICS</code>,
+        <code>SCRIPT</code>, <code>IO</code>) with live/peak tracking and zero-leak teardown.
+      </li>
+      <li>
+        <strong>Single-threaded <code>UIContext</code>:</strong> Created with
+        <code>aero_ui_context_create()</code> and a host <code>request_redraw</code> hook—zero
+        background threads, zero mutable singletons, <code>-fno-exceptions</code>, no RTTI.
+      </li>
+      <li>
+        <strong>Strict AUI1 Bytecode Boundary:</strong> Every create and incremental patch crosses
+        one linear entry point (<code>aero_ui_stream_exec()</code>), encoded zero-allocation from
+        C99 (<code>AeroUiStreamStackWriter</code>), Ring-3 C++, or TypeScript/TSX.
+      </li>
+      <li>
+        <strong>Host Input Dispatch:</strong> Query <code>aero_arena_input_state()</code> and
+        route pointer, keyboard, gamepad, and IME events directly into the retained arena.
+      </li>
+      <li>
+        <strong>Engine-Agnostic Rendering:</strong> Replay <code>DisplayList</code> /
+        <code>AeroRenderFrameReader</code> draw commands (<code>AERO_FRAME_RECT</code>,
+        <code>AERO_FRAME_TEXT</code>, <code>AERO_FRAME_PUSH_CLIP</code>) straight into Vulkan,
+        Metal, D3D12, OpenGL, or any custom renderer.
+      </li>
+    </ol>
+  </section>
+
+  <section class="section prose">
+    <p class="cmd">grep -E "^-" ./architecture.md</p>
+    <h2>Full Runtime &amp; WebAssembly Highlights</h2>
+    <ul>
+      <li>
+        <strong>Retained SoA Arena &amp; Full Layout:</strong> Handle-addressed
+        <code>UIElementArena</code> with flexbox, grid, table, and virtual-list layout, complex
+        text shaping (FreeType, HarfBuzz, FriBidi, utf8proc, WOFF2, PlutoSVG), paint-time springs,
+        modal focus trapping, and 2D spatial/gamepad navigation.
+      </li>
+      <li>
+        <strong>Hardened CDN WebAssembly Host:</strong> Single-threaded <code>aero-host.wasm</code>
+        requiring zero COOP/COEP headers, with constant-time SHA-256 <code>.pak</code> verification,
+        CSP-safe Web ARIA DOM mirroring, IME proxy, user-gesture clipboard, and opt-in HTML5
+        History routing.
+      </li>
+      <li>
+        <strong>4-Ring C99 Plugin System &amp; DevTools:</strong> Dynamic plugins built against
+        the pure-C99 ABI, plus live layout/focus/accessibility/screenshot inspection and an MCP
+        DevTools server.
+      </li>
+    </ul>
+
+    <div class="project-card" style="margin-top: 1.5rem;">
+      <div class="project-card-header">
+        <h3 class="project-card-title" style="margin: 0;">Try It Live: Nebula 2048</h3>
+        <div class="project-card-links">
+          <a href="/games">play inline &rarr;</a>
+          <a href="/games/nebula-2048/index.html">fullscreen</a>
+        </div>
+      </div>
+      <p style="margin-bottom: 0;">
+        Built in AeroMancer TSX and running live on this site via hardened
+        <code>aero-host.wasm</code> + WebGL 2 custom shaders + Scene3D PBR relics + procedural audio.
+      </p>
+    </div>
+
+    <p style="margin-top: 1.5rem;">
+      Explore the source, C99 embedder examples, and architecture docs on
+      <a href="https://github.com/friesencr/aeromancer" target="_blank" rel="noreferrer">GitHub</a>.
+    </p>
+  </section>
+</BaseLayout>

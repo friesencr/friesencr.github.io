@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Games"
+  description="Nebula 2048: Hyperdrive — a GPU-shader-backed WebAssembly arcade puzzle game built with AeroMancer."
+>
+  <section class="section">
+    <p class="cmd">./games/nebula-2048.wasm</p>
+    <h1>Nebula 2048: Hyperdrive</h1>
+    <p class="lead">
+      A portrait arcade 2048 built in TypeScript/TSX on <a href="/aeromancer">AeroMancer</a>,
+      compiled to a 607 KB <code>.pak</code> and running live in your browser via WebAssembly,
+      QuickJS-NG, WebGL 2 custom shaders, 3D PBR relics, and procedural PCM synth audio.
+    </p>
+    <div class="tags">
+      <span class="tag">#aeromancer</span>
+      <span class="tag">#wasm</span>
+      <span class="tag">#webgl2</span>
+      <span class="tag">#glsl-shaders</span>
+      <span class="tag">#typescript-tsx</span>
+      <span class="tag">#procedural-audio</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="game-stage" id="nebula-stage">
+      <div class="game-poster" id="nebula-poster">
+        <img
+          src="/images/nebula-2048.png"
+          alt="Nebula 2048: Hyperdrive gameplay preview"
+          loading="eager"
+        />
+        <div class="game-poster-overlay">
+          <button id="launch-nebula" class="btn-primary" type="button">
+            &#9654; Play Inline (WASM)
+          </button>
+          <a class="btn-secondary" href="/games/nebula-2048/index.html">
+            Open Fullscreen &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-actions">
+      <a class="btn-secondary" href="/games/nebula-2048/index.html">
+        Full-Viewport Mode (best on mobile) &rarr;
+      </a>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <p class="cmd">cat ./games/nebula-2048/README.md</p>
+    <h2>Controls &amp; Features</h2>
+    <ul>
+      <li>
+        <strong>Controls:</strong> Swipe anywhere on the board (pointer or touch), use
+        <code>Arrow Keys</code> / <code>WASD</code>, or plug in a gamepad. Press <code>F</code>
+        in full-viewport mode to toggle fullscreen.
+      </li>
+      <li>
+        <strong>Live GLSL Backdrops:</strong> 4 reactive cosmic fragment shaders
+        (<em>Nebula</em>, <em>Solar</em>, <em>Prism</em>, <em>Synthwave</em>) with merge shockwaves.
+      </li>
+      <li>
+        <strong>3 Modes &amp; 2 Grids:</strong> <em>Hyperdrive</em> (up to 5&times; combo multiplier),
+        <em>Zen Flow</em> (unlimited undos), and <em>90s Blitz</em> on 4&times;4 and 5&times;5 boards.
+      </li>
+      <li>
+        <strong>Procedural Synth Audio:</strong> 6 synthesized PCM effects with pentatonic pitch
+        scaling as your combo and tile tier climb.
+      </li>
+      <li>
+        <strong>3D Relic Vault &amp; Trophies:</strong> Unlockable 3D PBR relics rendered via
+        AeroMancer's <code>Scene3D</code>, plus 8 trophies and persistent stats.
+      </li>
+    </ul>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const btn = document.getElementById('launch-nebula');
+      const stage = document.getElementById('nebula-stage');
+      if (!btn || !stage) return;
+      btn.addEventListener('click', () => {
+        const frame = document.createElement('iframe');
+        frame.src = '/games/nebula-2048/index.html';
+        frame.title = 'Nebula 2048: Hyperdrive';
+        frame.allow = 'fullscreen; autoplay';
+        frame.allowFullscreen = true;
+        stage.replaceChildren(frame);
+        frame.focus();
+      });
+    })();
+  </script>
+</BaseLayout>

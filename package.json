@@ -1,0 +1,23 @@
+{
+  "name": "chrisfriesen-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "sync:nebula": "rm -rf public/games/nebula-2048 && mkdir -p public/games/nebula-2048 && cp -R ../fun-app/dist-web/. public/games/nebula-2048/ && chmod 644 public/games/nebula-2048/*.pak"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.11",
+    "@astrojs/sitemap": "^3.3.0",
+    "astro": "^5.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.2"
+  }
+}
