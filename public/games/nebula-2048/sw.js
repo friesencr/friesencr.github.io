@@ -1,4 +1,4 @@
-const CACHE_NAME = "nebula-2048-5693ca924cac";
+const CACHE_NAME = "nebula-2048-cf8ddf02623d";
 
 const PRECACHE_URLS = [
   "./",
@@ -10,11 +10,11 @@ const PRECACHE_URLS = [
   "./aero-host-web.mjs",
   "./aero-web-a11y.mjs",
   "./aero-web-history.mjs",
-  "./nebula-2048.5693ca924cac.pak",
+  "./nebula-2048.cf8ddf02623d.pak",
   "./manifest.webmanifest",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
-  "./icons/icon-512.png",
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
